@@ -22,6 +22,7 @@ services:
       http_proxy: ${http_proxy:-}
       https_proxy: ${https_proxy:-}
       no_proxy: ${no_proxy:-}
+      FASTMCP_TRANSPORT_SECURITY__ENABLE_DNS_REBINDING_PROTECTION: "false"
       DOCLING_CONVERSION_MODE: local
       DOCLING_MCP_KEEP_IMAGES: ${DOCLING_MCP_KEEP_IMAGES:-false}
       DOCLING_MCP_DO_OCR: ${DOCLING_MCP_DO_OCR:-true}
