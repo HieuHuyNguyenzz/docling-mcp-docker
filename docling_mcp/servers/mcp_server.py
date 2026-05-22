@@ -80,6 +80,11 @@ def main(
     logger.info("starting up Docling MCP-server ...")
     mcp.settings.host = host
     mcp.settings.port = port
+    # Allow IP-based access when binding to all interfaces to avoid 421 errors.
+    if host == "0.0.0.0":
+        mcp.settings.uvicorn_kwargs = {
+            "trusted_hosts": ["*"],
+        }
     mcp.run(transport=transport.value)
 
 
