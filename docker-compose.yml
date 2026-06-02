@@ -1,0 +1,20 @@
+services:
+  docling-mcp-v2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: docling-mcp-v2:0.1.0
+    container_name: docling-mcp-v2
+    restart: unless-stopped
+    ports:
+      - "8009:8009"
+    environment:
+      FASTMCP_TRANSPORT_SECURITY__ENABLE_DNS_REBINDING_PROTECTION: "false"
+      DOCLING_MCP_V2_OUTPUT_DIR: /app/output
+      DOCLING_MCP_V2_MAX_INLINE_CHARS: ${DOCLING_MCP_V2_MAX_INLINE_CHARS:-200000}
+    volumes:
+      - docling_mcp_v2_output:/app/output
+
+volumes:
+  docling_mcp_v2_output:
+
