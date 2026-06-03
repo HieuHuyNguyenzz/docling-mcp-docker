@@ -1,41 +1,20 @@
 services:
-  docling-mcp:
+  docling-mcp-v2:
     build:
       context: .
       dockerfile: Dockerfile
-      args:
-        HTTP_PROXY: ${HTTP_PROXY:-}
-        HTTPS_PROXY: ${HTTPS_PROXY:-}
-        NO_PROXY: ${NO_PROXY:-}
-        http_proxy: ${http_proxy:-}
-        https_proxy: ${https_proxy:-}
-        no_proxy: ${no_proxy:-}
-    image: docling-mcp:2.0.0-local
-    container_name: docling-mcp
+    image: docling-mcp-v2:0.1.0
+    container_name: docling-mcp-v2
     restart: unless-stopped
     ports:
       - "8009:8009"
     environment:
-      HTTP_PROXY: ${HTTP_PROXY:-}
-      HTTPS_PROXY: ${HTTPS_PROXY:-}
-      NO_PROXY: ${NO_PROXY:-}
-      http_proxy: ${http_proxy:-}
-      https_proxy: ${https_proxy:-}
-      no_proxy: ${no_proxy:-}
       FASTMCP_TRANSPORT_SECURITY__ENABLE_DNS_REBINDING_PROTECTION: "false"
-      DOCLING_CONVERSION_MODE: local
-      DOCLING_MCP_KEEP_IMAGES: ${DOCLING_MCP_KEEP_IMAGES:-false}
-      DOCLING_MCP_DO_OCR: ${DOCLING_MCP_DO_OCR:-true}
-      DOCLING_MCP_DO_TABLE_STRUCTURE: ${DOCLING_MCP_DO_TABLE_STRUCTURE:-true}
-      CACHE_DIR: /app/_cache
+      DOCLING_MCP_V2_OUTPUT_DIR: /app/output
+      DOCLING_MCP_V2_MAX_INLINE_CHARS: ${DOCLING_MCP_V2_MAX_INLINE_CHARS:-200000}
     volumes:
-      - docling_mcp_cache:/app/_cache
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8009/health', timeout=3)"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 20s
+      - docling_mcp_v2_output:/app/output
 
 volumes:
-  docling_mcp_cache:
+  docling_mcp_v2_output:
+
